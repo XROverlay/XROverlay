@@ -1,0 +1,35 @@
+theme "Cozy Latte"
+
+bg_panel: #FAF3E8F2
+bg_card: #F0E4D4
+bg_control: #EADBC6
+bg_hover: #E2CCB1
+bg_active: #E07A5F
+accent: #E07A5F
+accent_secondary: #81B29A
+text_primary: #5C4332
+text_muted: #8A6F5E
+text_on_accent: #FFFFFF
+knob: #FFFDF8
+border_color: #D4BFA8
+border_width: 2
+radius_panel: 12
+radius_control: 12
+radius_tab: 12
+padding: 12
+gap: 6
+swatch_1: #E07A5F
+swatch_2: #81B29A
+swatch_3: #5B7DB1
+swatch_4: #C9A227
+swatch_5: #8E5572
+font_family: "Segoe UI"
+font_size: 13
+
+button { bg: $bg_control; hover_bg: $bg_hover; color: $text_primary; radius: $radius_control; border: $border_width $border_color }
+text { color: $text_primary }
+panel { bg: $bg_card; radius: $radius_control }
+slider { accent: $accent; bg: $bg_control; color: $text_primary }
+toggle { accent: $accent; bg: $bg_control; color: $knob }
+progress { accent: $accent; bg: $bg_control }
+tabs { accent: $accent; bg: $bg_control; color: $text_primary; radius: $radius_tab; border: $border_width $border_color }

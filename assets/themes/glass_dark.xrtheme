@@ -1,0 +1,35 @@
+theme "Glass Dark"
+
+bg_panel: #12151CE0
+bg_card: #FFFFFF0D
+bg_control: #FFFFFF14
+bg_hover: #FFFFFF26
+bg_active: #38BDF8
+accent: #38BDF8
+accent_secondary: #A78BFA
+text_primary: #F1F5F9
+text_muted: #A3B1C4
+text_on_accent: #04121B
+knob: #FFFFFF
+border_color: #FFFFFF22
+border_width: 1
+radius_panel: 14
+radius_control: 8
+radius_tab: 8
+padding: 12
+gap: 6
+swatch_1: #38BDF8
+swatch_2: #34D399
+swatch_3: #F59E0B
+swatch_4: #F472B6
+swatch_5: #E2E8F0
+font_family: "Segoe UI Variable Display"
+font_size: 13
+
+button { bg: $bg_control; hover_bg: $bg_hover; color: $text_primary; radius: $radius_control; border: $border_width $border_color }
+text { color: $text_primary }
+panel { bg: $bg_card; radius: $radius_control }
+slider { accent: $accent; bg: $bg_control; color: $text_primary }
+toggle { accent: $accent; bg: $bg_control; color: $knob }
+progress { accent: $accent; bg: $bg_control }
+tabs { accent: $accent; bg: $bg_control; color: $text_primary; radius: $radius_tab; border: $border_width $border_color }

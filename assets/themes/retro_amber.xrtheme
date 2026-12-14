@@ -1,0 +1,35 @@
+theme "Retro Amber"
+
+bg_panel: #0A0804F5
+bg_card: #FFB0000A
+bg_control: #140F06
+bg_hover: #2A1E08
+bg_active: #FFB000
+accent: #FFB000
+accent_secondary: #7A5200
+text_primary: #FFB000
+text_muted: #A87200
+text_on_accent: #0A0804
+knob: #0A0804
+border_color: #FFB000
+border_width: 1
+radius_panel: 0
+radius_control: 0
+radius_tab: 0
+padding: 10
+gap: 6
+swatch_1: #FFB000
+swatch_2: #33FF66
+swatch_3: #E8E8E8
+swatch_4: #FF5F1F
+swatch_5: #66CCFF
+font_family: "Consolas"
+font_size: 12
+
+button { bg: $bg_control; hover_bg: $bg_hover; color: $text_primary; radius: $radius_control; border: $border_width $border_color }
+text { color: $text_primary }
+panel { bg: $bg_card; radius: $radius_control }
+slider { accent: $accent; bg: $bg_control; color: $text_primary }
+toggle { accent: $accent; bg: $bg_control; color: $knob }
+progress { accent: $accent; bg: $bg_control }
+tabs { accent: $accent; bg: $bg_control; color: $text_primary; radius: $radius_tab; border: $border_width $border_color }

@@ -1,0 +1,273 @@
+@theme "glass_dark"
+
+state opacity = 0.92
+state haptics = true
+state tab = 0
+state block_input = false
+state vis_desktop = true
+state vis_media = true
+state vis_keyboard = false
+state desktop_curve = 0.12
+
+column {
+  id: root
+  padding: 12
+  gap: 6
+  bg: $bg_panel
+  radius: $radius_panel
+  border: $border_width $border_color
+  opacity: {opacity}
+
+  row {
+    id: header
+    align: center
+    gap: 8
+    text { text: "XROverlay"; font_size: 16; weight: bold; color: $text_primary }
+    spacer {}
+    text { id: clock; text: "{time}"; font_size: 16; weight: semibold; color: $text_primary }
+  }
+
+  tabs {
+    id: tabs
+    value: {tab}
+    height: fill
+    accent: $accent
+    font_size: 12
+    on_change: tab_changed
+
+    page {
+      id: home
+      title: "@tab.home"
+      row {
+        height: fill
+        gap: 8
+        column {
+          id: windows
+          width: fill
+          grow: 1.6
+          padding: 6 8
+          gap: 3
+          bg: $bg_card
+          radius: 12
+          row {
+            id: win_dashboard
+            align: center
+            gap: 4
+            height: fill
+            text { text: "@win.dashboard"; font_size: 12; weight: semibold; color: $text_primary; width: fill }
+            button { id: left_dashboard; text: "@win.left"; font_size: 11; width: 30; padding: 0; on_click: attach_left_dashboard }
+            button { id: right_dashboard; text: "@win.right"; font_size: 11; width: 30; padding: 0; on_click: attach_right_dashboard }
+            button { id: free_dashboard; text: "@win.free"; font_size: 11; width: 44; padding: 0; on_click: attach_world_dashboard }
+          }
+          row {
+            id: win_desktop
+            align: center
+            gap: 4
+            height: fill
+            text { text: "@panels.desktop"; font_size: 12; weight: semibold; color: $text_primary; width: fill }
+            toggle { id: show_desktop; checked: {vis_desktop}; accent: $accent; on_change: window_toggle_desktop }
+            button { id: left_desktop; text: "@win.left"; font_size: 11; width: 30; padding: 0; on_click: attach_left_desktop }
+            button { id: right_desktop; text: "@win.right"; font_size: 11; width: 30; padding: 0; on_click: attach_right_desktop }
+            button { id: free_desktop; text: "@win.free"; font_size: 11; width: 44; padding: 0; on_click: attach_world_desktop }
+          }
+          row {
+            id: win_media
+            align: center
+            gap: 4
+            height: fill
+            text { text: "@tab.media"; font_size: 12; weight: semibold; color: $text_primary; width: fill }
+            toggle { id: show_media; checked: {vis_media}; accent: $accent; on_change: window_toggle_media }
+            button { id: left_media; text: "@win.left"; font_size: 11; width: 30; padding: 0; on_click: attach_left_media }
+            button { id: right_media; text: "@win.right"; font_size: 11; width: 30; padding: 0; on_click: attach_right_media }
+            button { id: free_media; text: "@win.free"; font_size: 11; width: 44; padding: 0; on_click: attach_world_media }
+          }
+          row {
+            id: win_keyboard
+            align: center
+            gap: 4
+            height: fill
+            text { text: "@panels.keyboard"; font_size: 12; weight: semibold; color: $text_primary; width: fill }
+            toggle { id: show_keyboard; checked: {vis_keyboard}; accent: $accent; on_change: window_toggle_keyboard }
+            button { id: left_keyboard; text: "@win.left"; font_size: 11; width: 30; padding: 0; on_click: attach_left_keyboard }
+            button { id: right_keyboard; text: "@win.right"; font_size: 11; width: 30; padding: 0; on_click: attach_right_keyboard }
+            button { id: free_keyboard; text: "@win.free"; font_size: 11; width: 44; padding: 0; on_click: attach_world_keyboard }
+          }
+        }
+        column {
+          id: actions
+          width: fill
+          gap: 6
+          button { id: recenter; text: "@action.recenter"; height: fill; width: fill; bg: $accent; hover_bg: $bg_active; color: $text_on_accent; on_click: recenter }
+          row {
+            gap: 6
+            height: fill
+            button { id: reload; text: "@action.reload"; width: fill; on_click: reload }
+            button { id: quit; text: "@action.quit"; width: fill; color: $accent_secondary; on_click: quit; on_long_press: quit }
+          }
+        }
+      }
+    }
+
+    page {
+      id: media
+      title: "@tab.media"
+      gap: 4
+      padding: 2 4
+      text { id: media_title; text: "{media_title}"; font_size: 18; weight: bold; color: $text_primary }
+      text { id: media_artist; text: "{media_artist}"; font_size: 13; color: $text_muted }
+      spacer {}
+      row {
+        gap: 6
+        button { id: media_prev; text: "@media.prev"; width: fill; on_click: media_prev }
+        button { id: media_toggle; text: "{media_play}"; width: fill; bg: $accent; hover_bg: $bg_active; color: $text_on_accent; on_click: media_toggle }
+        button { id: media_next; text: "@media.next"; width: fill; on_click: media_next }
+      }
+    }
+
+    page {
+      id: panels
+      title: "@tab.panels"
+      gap: 6
+      row {
+        gap: 6
+        button { id: recenter_all; text: "@panels.recenter"; width: fill; on_click: recenter }
+        button { id: grid; text: "@panels.grid"; width: fill; on_click: grid_view }
+      }
+      row {
+        gap: 6
+        button { id: save1; text: "@layout.save1"; width: fill; font_size: 12; on_click: layout_save_1 }
+        button { id: load1; text: "@layout.load1"; width: fill; font_size: 12; on_click: layout_load_1 }
+        button { id: save2; text: "@layout.save2"; width: fill; font_size: 12; on_click: layout_save_2 }
+        button { id: load2; text: "@layout.load2"; width: fill; font_size: 12; on_click: layout_load_2 }
+      }
+      row {
+        align: center
+        gap: 6
+        toggle { id: block_input; checked: {block_input}; accent: $accent; on_change: block_input_changed }
+        text { text: "@panels.block"; font_size: 12; color: $text_primary }
+      }
+      row {
+        align: center
+        gap: 8
+        text { text: "@panels.curve"; font_size: 11; color: $text_muted }
+        slider { id: curve; value: {desktop_curve}; min: 0; max: 0.4; step: 0.01; width: fill; accent: $accent; on_change: curve_changed }
+      }
+    }
+
+    page {
+      id: themes
+      title: "@tab.themes"
+      row {
+        height: fill
+        gap: 12
+        column {
+          id: theme_list
+          width: 112
+          gap: 2
+        row {
+          id: pick_glass_dark
+          gap: 6
+          align: center
+          height: fill
+          panel { width: 3; height: fill; bg: $accent; radius: 0; opacity: {sel_glass_dark} }
+          button { id: theme_glass_dark; text: "Glass"; width: fill; height: fill; font_size: 12; padding: 0 8; align: start; bg: $bg_panel; border: 0 $border_color; on_click: set_theme("glass_dark") }
+        }
+        row {
+          id: pick_imgui_dev
+          gap: 6
+          align: center
+          height: fill
+          panel { width: 3; height: fill; bg: $accent; radius: 0; opacity: {sel_imgui_dev} }
+          button { id: theme_imgui_dev; text: "ImGui"; width: fill; height: fill; font_size: 12; padding: 0 8; align: start; bg: $bg_panel; border: 0 $border_color; on_click: set_theme("imgui_dev") }
+        }
+        row {
+          id: pick_kawaii_pastel
+          gap: 6
+          align: center
+          height: fill
+          panel { width: 3; height: fill; bg: $accent; radius: 0; opacity: {sel_kawaii_pastel} }
+          button { id: theme_kawaii_pastel; text: "Kawaii"; width: fill; height: fill; font_size: 12; padding: 0 8; align: start; bg: $bg_panel; border: 0 $border_color; on_click: set_theme("kawaii_pastel") }
+        }
+        row {
+          id: pick_cozy_latte
+          gap: 6
+          align: center
+          height: fill
+          panel { width: 3; height: fill; bg: $accent; radius: 0; opacity: {sel_cozy_latte} }
+          button { id: theme_cozy_latte; text: "Cozy"; width: fill; height: fill; font_size: 12; padding: 0 8; align: start; bg: $bg_panel; border: 0 $border_color; on_click: set_theme("cozy_latte") }
+        }
+        row {
+          id: pick_cyber_hud
+          gap: 6
+          align: center
+          height: fill
+          panel { width: 3; height: fill; bg: $accent; radius: 0; opacity: {sel_cyber_hud} }
+          button { id: theme_cyber_hud; text: "Cyber"; width: fill; height: fill; font_size: 12; padding: 0 8; align: start; bg: $bg_panel; border: 0 $border_color; on_click: set_theme("cyber_hud") }
+        }
+        row {
+          id: pick_retro_amber
+          gap: 6
+          align: center
+          height: fill
+          panel { width: 3; height: fill; bg: $accent; radius: 0; opacity: {sel_retro_amber} }
+          button { id: theme_retro_amber; text: "Amber"; width: fill; height: fill; font_size: 12; padding: 0 8; align: start; bg: $bg_panel; border: 0 $border_color; on_click: set_theme("retro_amber") }
+        }
+        }
+        column {
+          id: theme_config
+          width: fill
+          gap: 6
+          row {
+            align: center
+            text { id: theme_title; text: "{theme_name}"; font_size: 15; weight: bold; color: $text_primary; width: fill }
+            button { id: theme_reset; text: "@themes.reset"; font_size: 12; height: 24; padding: 0 10; on_click: theme_reset }
+          }
+          text { text: "@themes.accent"; font_size: 12; color: $text_muted }
+          row {
+            id: swatches
+            gap: 6
+          button { id: swatch_1; text: " "; width: fill; height: 22; padding: 0; bg: $swatch_1; hover_bg: $swatch_1; on_click: theme_accent_1 }
+          button { id: swatch_2; text: " "; width: fill; height: 22; padding: 0; bg: $swatch_2; hover_bg: $swatch_2; on_click: theme_accent_2 }
+          button { id: swatch_3; text: " "; width: fill; height: 22; padding: 0; bg: $swatch_3; hover_bg: $swatch_3; on_click: theme_accent_3 }
+          button { id: swatch_4; text: " "; width: fill; height: 22; padding: 0; bg: $swatch_4; hover_bg: $swatch_4; on_click: theme_accent_4 }
+          button { id: swatch_5; text: " "; width: fill; height: 22; padding: 0; bg: $swatch_5; hover_bg: $swatch_5; on_click: theme_accent_5 }
+          }
+          row {
+            align: center
+            gap: 8
+            text { text: "@themes.corners"; font_size: 12; color: $text_muted; width: 64 }
+            slider { id: theme_radius; value: {cfg_radius}; min: 0; max: 20; step: 1; width: fill; on_change: theme_radius_changed }
+            text { text: "{cfg_radius}"; font_size: 12; color: $text_primary; width: 22 }
+          }
+          row {
+            align: center
+            gap: 8
+            toggle { id: theme_borders; checked: {cfg_borders}; on_change: theme_borders_changed }
+            text { text: "@themes.borders"; font_size: 12; color: $text_primary }
+          }
+        }
+      }
+    }
+
+    page {
+      id: controls
+      title: "@tab.settings"
+      gap: 6
+      row {
+        align: center
+        text { text: "@settings.opacity"; font_size: 12; color: $text_muted }
+        spacer {}
+        text { text: "{opacity:%}"; font_size: 12; weight: semibold; color: $text_primary }
+      }
+      slider { id: opacity; value: {opacity}; min: 0.35; max: 1; step: 0.01; accent: $accent; on_change: opacity_changed }
+      row {
+        align: center
+        gap: 8
+        toggle { id: haptics; checked: {haptics}; accent: $accent; on_change: haptics_changed }
+        text { text: "@settings.haptics"; font_size: 12; color: $text_primary }
+        spacer {}
+        text { text: "{language}"; font_size: 11; color: $text_muted }
+      }
+    }
+  }
+}

@@ -1,0 +1,35 @@
+theme "Kawaii Pastel"
+
+bg_panel: #FFF0F6F2
+bg_card: #FFD6E7
+bg_control: #FFE3EE
+bg_hover: #FFC4DA
+bg_active: #FF7AA2
+accent: #FF7AA2
+accent_secondary: #B8E0D2
+text_primary: #7A3A55
+text_muted: #A85F7B
+text_on_accent: #FFFFFF
+knob: #FFFFFF
+border_color: #FF9EBB
+border_width: 2
+radius_panel: 18
+radius_control: 18
+radius_tab: 999
+padding: 12
+gap: 6
+swatch_1: #FF7AA2
+swatch_2: #4FB39A
+swatch_3: #A88BEB
+swatch_4: #FF9F45
+swatch_5: #5AA9E6
+font_family: "Segoe UI"
+font_size: 13
+
+button { bg: $bg_control; hover_bg: $bg_hover; color: $text_primary; radius: $radius_control; border: $border_width $border_color }
+text { color: $text_primary }
+panel { bg: $bg_card; radius: $radius_control }
+slider { accent: $accent; bg: $bg_control; color: $text_primary }
+toggle { accent: $accent; bg: $bg_control; color: $knob }
+progress { accent: $accent; bg: $bg_control }
+tabs { accent: $accent; bg: $bg_control; color: $text_primary; radius: $radius_tab; border: $border_width $border_color }

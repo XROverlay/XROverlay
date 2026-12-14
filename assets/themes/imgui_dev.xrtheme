@@ -1,0 +1,35 @@
+theme "ImGui Dev"
+
+bg_panel: #16161DF0
+bg_card: #1F1F28
+bg_control: #294A7A
+bg_hover: #3A6AB0
+bg_active: #4296FA
+accent: #4296FA
+accent_secondary: #7C8BA1
+text_primary: #E6E6E6
+text_muted: #8A8A96
+text_on_accent: #FFFFFF
+knob: #E6E6E6
+border_color: #434350
+border_width: 1
+radius_panel: 2
+radius_control: 2
+radius_tab: 2
+padding: 6
+gap: 4
+swatch_1: #4296FA
+swatch_2: #3DBF6E
+swatch_3: #E5B23A
+swatch_4: #D9534F
+swatch_5: #B48EF0
+font_family: "Consolas"
+font_size: 12
+
+button { bg: $bg_control; hover_bg: $bg_hover; color: $text_primary; radius: $radius_control; border: $border_width $border_color }
+text { color: $text_primary }
+panel { bg: $bg_card; radius: $radius_control }
+slider { accent: $accent; bg: $bg_control; color: $text_primary }
+toggle { accent: $accent; bg: $bg_control; color: $knob }
+progress { accent: $accent; bg: $bg_control }
+tabs { accent: $accent; bg: $bg_control; color: $text_primary; radius: $radius_tab; border: $border_width $border_color }

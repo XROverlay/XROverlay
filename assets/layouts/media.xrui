@@ -1,0 +1,21 @@
+@theme "glass_dark"
+
+column {
+  id: now_playing
+  padding: 18
+  gap: 6
+  bg: $bg_panel
+  radius: $radius_panel
+  border: $border_width $border_color
+
+  text { text: "@media.now_playing"; font_size: 12; weight: bold; color: $accent }
+  text { id: title; text: "{media_title}"; font_size: 26; weight: bold; color: $text_primary }
+  text { id: artist; text: "{media_artist}"; font_size: 16; color: $text_muted }
+  spacer {}
+  row {
+    gap: 10
+    button { id: prev; text: "@media.prev"; width: fill; height: 44; font_size: 16; on_click: media_prev }
+    button { id: toggle; text: "{media_play}"; width: fill; height: 44; font_size: 16; bg: $accent; hover_bg: $bg_active; color: $text_on_accent; on_click: media_toggle }
+    button { id: next; text: "@media.next"; width: fill; height: 44; font_size: 16; on_click: media_next }
+  }
+}

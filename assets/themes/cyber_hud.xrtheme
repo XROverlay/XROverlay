@@ -1,0 +1,35 @@
+theme "Cyber HUD"
+
+bg_panel: #090B10EE
+bg_card: #00F0FF0F
+bg_control: #00F0FF14
+bg_hover: #00F0FF33
+bg_active: #00F0FF
+accent: #00F0FF
+accent_secondary: #FFB800
+text_primary: #BFFBFF
+text_muted: #5FC0CB
+text_on_accent: #04161A
+knob: #E6FEFF
+border_color: #00F0FF66
+border_width: 1
+radius_panel: 0
+radius_control: 0
+radius_tab: 0
+padding: 10
+gap: 6
+swatch_1: #00F0FF
+swatch_2: #FFB800
+swatch_3: #39FF88
+swatch_4: #FF3E7F
+swatch_5: #B388FF
+font_family: "Consolas"
+font_size: 12
+
+button { bg: $bg_control; hover_bg: $bg_hover; color: $text_primary; radius: $radius_control; border: $border_width $border_color }
+text { color: $text_primary }
+panel { bg: $bg_card; radius: $radius_control }
+slider { accent: $accent; bg: $bg_control; color: $text_primary }
+toggle { accent: $accent; bg: $bg_control; color: $knob }
+progress { accent: $accent; bg: $bg_control }
+tabs { accent: $accent; bg: $bg_control; color: $text_primary; radius: $radius_tab; border: $border_width $border_color }

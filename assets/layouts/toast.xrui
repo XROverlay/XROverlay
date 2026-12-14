@@ -1,0 +1,25 @@
+@theme "glass_dark"
+
+row {
+  id: toast
+  padding: 14 18
+  gap: 14
+  align: center
+  bg: $bg_panel
+  radius: $radius_panel
+  border: $border_width $border_color
+
+  panel { id: toast_icon; width: 6; height: fill; bg: $accent; radius: 3 }
+
+  column {
+    width: fill
+    gap: 4
+    row {
+      align: center
+      gap: 8
+      text { id: toast_title; text: "{toast_title}"; width: fill; font_size: 20; weight: bold; color: $text_primary }
+      text { id: toast_source; text: "{toast_source}"; font_size: 12; color: $text_muted }
+    }
+    text { id: toast_body; text: "{toast_body}"; font_size: 15; color: $text_primary }
+  }
+}
